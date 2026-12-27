@@ -25,11 +25,10 @@ lint:
     cargo fmt --all --check
     cargo clippy --workspace --all-targets -- -D warnings
 
-# With our release tool on PATH: installs through it (kept-releases stack, one copy on PATH); otherwise: cargo install
 # Build and install gw121 on this PC; completion: source <(COMPLETE=bash gw121)
 install:
     cargo build --profile deploy --locked -p gw121_cli
-    if command -v tpm >/dev/null; then tpm install target/deploy/gw121; else cargo install --locked --path crates/gw121_cli; fi
+    cargo install --locked --path crates/gw121_cli
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:

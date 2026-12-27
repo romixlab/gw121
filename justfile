@@ -9,7 +9,7 @@ default:
 # workspace crates changed against main and the crates that depend on them, what to run before marking a change
 # ready for review.
 test *flags:
-    {{ if flags == "--changed" { "changedtests run" } else { just_executable() + " test-all " + flags } }}
+    {{ if flags == "--changed" { "if command -v changedtests >/dev/null; then changedtests run; else " + just_executable() + " test-all; fi" } else { just_executable() + " test-all " + flags } }}
 
 # Tests (recorded packets; no BLE adapter or meter needed), Rust and Python
 test-all: test-py
@@ -33,7 +33,7 @@ install:
 
 # Bring this PC up to main: pull, install, check --version against main
 deploy:
-    if command -v tpm >/dev/null; then tpm repos pull gw121; else git pull --ff-only; fi
+    git pull --ff-only
     just install
     gw121 --version | grep -q "($(git rev-parse --short HEAD)" || { echo "gw121 --version does not show $(git rev-parse --short HEAD)"; gw121 --version; exit 1; }
     gw121 --version
